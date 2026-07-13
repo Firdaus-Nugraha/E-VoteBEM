@@ -1,0 +1,392 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+    --primary-color: #d32f2f; /* Merah Kampus */
+    --primary-gradient: linear-gradient(
+        135deg,
+        #b71c1c 0%,
+        #ff6b35 100%
+    ); /* Gradasi Merah ke Orange */
+    --accent-color: #fd7e14; /* Orange Kampus */
+    --success-gradient: linear-gradient(135deg, #28a745 0%, #a3e635 100%);
+    --body-bg: #fdfdfd; /* Putih Bersih */
+    --card-shadow: 0 8px 30px rgba(183, 28, 28, 0.04); /* Shadow Halus kemerahan */
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Custom Overrides untuk Bootstrap */
+.bg-primary {
+    background-color: var(--primary-color) !important;
+    background-image: var(--primary-gradient) !important;
+}
+.text-primary {
+    color: var(--primary-color) !important;
+}
+.btn-primary {
+    background: var(--primary-gradient) !important;
+    border-color: var(--primary-color) !important;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #a30000 0%, #e65100 100%) !important;
+    border-color: #a30000 !important;
+}
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary-color) !important;
+    background-image: var(--primary-gradient) !important;
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+/* Custom Paslon Colors for Progress Bars */
+.bg-color-paslon-1 {
+    background-color: #d32f2f !important; /* Crimson Red */
+}
+.bg-color-paslon-2 {
+    background-color: #fd7e14 !important; /* Orange */
+}
+.bg-color-paslon-3 {
+    background-color: #ffb300 !important; /* Amber Gold */
+}
+
+body {
+    font-family: "Outfit", sans-serif;
+    background-color: var(--body-bg);
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Wrapper background gradient */
+.bg-gradient-auth {
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-gradient-auth::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%;
+    top: -150px;
+    left: -150px;
+    z-index: 1;
+}
+
+/* Glassmorphism Card styling */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    z-index: 2;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Custom Navbar */
+.navbar-custom {
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-custom .navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+/* Candidate Card Styling */
+.candidate-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background-color: #ffffff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.candidate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(183, 28, 28, 0.15);
+}
+
+.candidate-image-wrapper {
+    position: relative;
+    padding-top: 100%; /* Square aspect ratio */
+    overflow: hidden;
+    background: #e9ecef;
+}
+
+.candidate-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.candidate-card:hover .candidate-image {
+    transform: scale(1.05);
+}
+
+.number-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+/* Custom Button */
+.btn-primary-custom {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(183, 28, 28, 0.2);
+}
+
+.btn-primary-custom:hover {
+    background: linear-gradient(135deg, #9e0000 0%, #d84315 100%);
+    color: white;
+    box-shadow: 0 6px 20px rgba(183, 28, 28, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-success-custom {
+    background: var(--success-gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 176, 155, 0.2);
+}
+
+.btn-success-custom:hover {
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 176, 155, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Custom Alert */
+.alert-error-custom {
+    background-color: #fff5f5;
+    border-left: 4px solid #e53e3e;
+    color: #c53030;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* Detail page styling */
+.detail-photo-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 4px solid #ffffff;
+}
+
+/* Visi & Misi tab styling */
+.nav-pills-custom .nav-link {
+    color: #495057;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.2s ease;
+    margin-right: 10px;
+}
+
+.nav-pills-custom .nav-link.active {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.15);
+}
+
+/* Success Checkmark Animation */
+.success-checkmark {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+}
+
+.success-checkmark .check-icon {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border-radius: 50%;
+    box-sizing: content-box;
+    border: 4px solid #4caf50;
+}
+
+.success-checkmark .check-icon::before {
+    top: 3px;
+    left: -2px;
+    width: 30px;
+    transform-origin: 100% 50%;
+    border-radius: 100px 0 0 100px;
+}
+
+.success-checkmark .check-icon::after {
+    top: 0;
+    left: 30px;
+    width: 60px;
+    transform-origin: 0 50%;
+    border-radius: 0 100px 100px 0;
+}
+
+.success-checkmark .check-icon::before,
+.success-checkmark .check-icon::after {
+    content: "";
+    height: 100px;
+    position: absolute;
+    background: transparent;
+    transform: rotate(-45deg);
+}
+
+.success-checkmark .check-icon .icon-line {
+    height: 5px;
+    background-color: #4caf50;
+    display: block;
+    border-radius: 2px;
+    position: absolute;
+    z-index: 10;
+}
+
+.success-checkmark .check-icon .icon-line.line-tip {
+    top: 46px;
+    left: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+    animation: icon-line-tip 0.75s;
+}
+
+.success-checkmark .check-icon .icon-line.line-long {
+    top: 38px;
+    right: 8px;
+    width: 47px;
+    transform: rotate(-45deg);
+    animation: icon-line-long 0.75s;
+}
+
+.success-checkmark .check-icon .icon-circle {
+    top: -4px;
+    left: -4px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid rgba(76, 175, 80, 0.2);
+    box-sizing: content-box;
+    position: absolute;
+    z-index: 1;
+}
+
+.success-checkmark .check-icon .icon-fix {
+    top: 8px;
+    left: 28px;
+    width: 5px;
+    height: 54px;
+    position: absolute;
+    z-index: 1;
+    background: transparent;
+}
+
+@keyframes icon-line-tip {
+    0% {
+        width: 0;
+        left: 1px;
+        top: 19px;
+    }
+    54% {
+        width: 0;
+        left: 1px;
+        top: 19px;
+    }
+    70% {
+        width: 50px;
+        left: -8px;
+        top: 37px;
+    }
+    84% {
+        width: 17px;
+        left: 21px;
+        top: 48px;
+    }
+    100% {
+        width: 25px;
+        left: 14px;
+        top: 46px;
+    }
+}
+
+@keyframes icon-line-long {
+    0% {
+        width: 0;
+        right: 46px;
+        top: 54px;
+    }
+    65% {
+        width: 0;
+        right: 46px;
+        top: 54px;
+    }
+    84% {
+        width: 55px;
+        right: 0px;
+        top: 35px;
+    }
+    100% {
+        width: 47px;
+        right: 8px;
+        top: 38px;
+    }
+}
+
+/* Card details for receipt */
+.receipt-detail {
+    border-radius: 12px;
+    background-color: #f8f9fa;
+    border: 1px dashed #dee2e6;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+    background-color: #ffffff;
+    border-top: 1px solid #e9ecef;
+}
