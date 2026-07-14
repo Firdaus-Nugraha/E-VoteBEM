@@ -15,6 +15,7 @@ class JadwalVoting extends Model
         'tanggal_mulai',
         'tanggal_selesai',
         'status',
+        'hasil_diumumkan',
     ];
 
     protected $casts = [

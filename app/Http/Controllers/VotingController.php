@@ -140,6 +140,28 @@ class VotingController extends Controller
             }
         }
 
+        $votingRecord = Voting::where('nim', $mahasiswa->nim)->latest()->first();
+
+if ($votingRecord) {
+
+        $jadwal = JadwalVoting::find($votingRecord->id_jadwal);
+
+        if ($jadwal && $jadwal->status == 'nonaktif' && $jadwal->hasil_diumumkan) {
+
+            $hasil = HasilVoting::with('kandidat')
+                ->where('id_jadwal', $jadwal->id_jadwal)
+                ->orderByDesc('jumlah_suara')
+                ->get();
+
+            $pemenang = $hasil->first();
+
+            return view('pengumuman', compact(
+                'mahasiswa',
+                'hasil',
+                'pemenang'
+            ));
+        }
+    }
         return view('sukses', compact('mahasiswa', 'votedPaslon', 'votedPaslonName', 'voteTime'));
     }
 }

@@ -81,6 +81,9 @@ class AdminController extends Controller
                 'persentase' => 0.0,
             ]);
 
+            JadwalVoting::query()->update([
+                'hasil_diumumkan' => 0,
+            ]);
             DB::commit();
             return back()->with('success', 'Sistem voting berhasil di-reset ke kondisi awal!');
         } catch (\Exception $e) {
@@ -449,5 +452,15 @@ class AdminController extends Controller
         }
 
         return redirect()->route('admin.jadwal')->with('success', 'Pengaturan jadwal pemilihan berhasil diperbarui!');
+    }
+
+        public function umumkanHasil($id)
+    {
+        $jadwal = \App\Models\JadwalVoting::findOrFail($id);
+
+        $jadwal->hasil_diumumkan = 1;
+        $jadwal->save();
+
+        return redirect()->back()->with('success', 'Hasil pemilihan berhasil diumumkan.');
     }
 }

@@ -56,4 +56,6 @@ Route::middleware('auth:admin')->group(function () {
     // Kelola Jadwal Pemilihan
     Route::get('/admin/jadwal', [AdminController::class, 'showJadwal'])->name('admin.jadwal');
     Route::post('/admin/jadwal/update', [AdminController::class, 'updateJadwal'])->name('admin.jadwal.update');
+    Route::post('/admin/jadwal/{id}/umumkan-hasil', [AdminController::class, 'umumkanHasil'])
+    ->name('admin.umumkan-hasil');
 });

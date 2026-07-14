@@ -92,35 +92,72 @@
         <div class="col-lg-5">
             <!-- Schedule Card -->
             <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-4">
-                <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-calendar-day text-primary me-2"></i> Jadwal Pemilihan</h5>
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="fa-solid fa-calendar-day text-primary me-2"></i> Jadwal Pemilihan
+                </h5>
+
                 @if($jadwal)
                     <div class="p-3 bg-light rounded-3 mb-4">
                         <div class="fw-bold text-dark mb-1">{{ $jadwal->nama_pemilihan }}</div>
                         <p class="text-muted small mb-3">{{ $jadwal->deskripsi }}</p>
-                        
-                        <div class="small text-muted mb-1"><strong>Waktu Mulai:</strong> {{ $jadwal->tanggal_mulai->format('d M Y, H:i') }} WIB</div>
-                        <div class="small text-muted mb-3"><strong>Waktu Selesai:</strong> {{ $jadwal->tanggal_selesai->format('d M Y, H:i') }} WIB</div>
-                        
+
+                        <div class="small text-muted mb-1">
+                            <strong>Waktu Mulai:</strong>
+                            {{ $jadwal->tanggal_mulai->format('d M Y, H:i') }} WIB
+                        </div>
+
+                        <div class="small text-muted mb-3">
+                            <strong>Waktu Selesai:</strong>
+                            {{ $jadwal->tanggal_selesai->format('d M Y, H:i') }} WIB
+                        </div>
+
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="small text-muted">Status Jadwal:</span>
+
                             @if($jadwal->status == 'aktif')
-                                <span class="badge bg-success px-3 py-2 rounded-pill"><i class="fa-solid fa-play me-1"></i> AKTIF</span>
+                                <span class="badge bg-success px-3 py-2 rounded-pill">
+                                    <i class="fa-solid fa-play me-1"></i> AKTIF
+                                </span>
                             @else
-                                <span class="badge bg-secondary px-3 py-2 rounded-pill"><i class="fa-solid fa-stop me-1"></i> NONAKTIF</span>
+                                <span class="badge bg-secondary px-3 py-2 rounded-pill">
+                                    <i class="fa-solid fa-stop me-1"></i> NONAKTIF
+                                </span>
                             @endif
                         </div>
                     </div>
-                    
+
+                    {{-- Tombol Aktif / Nonaktif --}}
                     <form action="{{ route('admin.toggle-jadwal', $jadwal->id_jadwal) }}" method="POST">
                         @csrf
                         <button type="submit" class="btn btn-outline-primary border-2 fw-semibold w-100 py-2">
                             @if($jadwal->status == 'aktif')
-                                <i class="fa-solid fa-toggle-on text-success me-1"></i> Deaktifkan Jadwal Pemilihan
+                                <i class="fa-solid fa-toggle-on text-success me-1"></i>
+                                Deaktifkan Jadwal Pemilihan
                             @else
-                                <i class="fa-solid fa-toggle-off text-muted me-1"></i> Aktifkan Jadwal Pemilihan
+                                <i class="fa-solid fa-toggle-off text-muted me-1"></i>
+                                Aktifkan Jadwal Pemilihan
                             @endif
                         </button>
                     </form>
+
+                    {{-- Tombol Umumkan Hasil --}}
+                    @if($jadwal->status == 'nonaktif')
+                        @if(!$jadwal->hasil_diumumkan)
+                            <form action="{{ route('admin.umumkan-hasil', $jadwal->id_jadwal) }}" method="POST" class="mt-2">
+                                @csrf
+                                <button type="submit" class="btn btn-success w-100 py-2">
+                                    <i class="fa-solid fa-bullhorn me-1"></i>
+                                    Umumkan Hasil
+                                </button>
+                            </form>
+                        @else
+                            <button class="btn btn-secondary w-100 py-2 mt-2" disabled>
+                                <i class="fa-solid fa-check me-1"></i>
+                                Hasil Sudah Diumumkan
+                            </button>
+                        @endif
+                    @endif
+
                 @else
                     <p class="text-muted">Data jadwal pemilihan tidak ditemukan.</p>
                 @endif
